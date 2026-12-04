@@ -18,12 +18,7 @@ estado: borrador   # borrador | completa
 
 - Laptop con cámara, Python, OpenCV, NumPy y PySerial
 - ESP32 con el carro RC
-- Marcador ArUco sobre el carro
-- [TU PARTE]
-
-## Qué hice y qué pasó (evidencia)
-
-[TU PARTE: si llegaste tarde o te perdiste una parte, aquí lo puedes mencionar.]
+- Marcador Aruco sobre el carro
 
 ### Cálculo del ángulo
 
@@ -75,26 +70,6 @@ void loop() {
   }
 }
 ```
-
-*Código del ESP32 que recibe las velocidades.*
-
-El código completo de Python (parámetros, PID de posición, control de orientación y bucle principal) se organizó en secciones para entender qué hace cada parte.
-
-```python
-# Pega aquí el código completo de Python que usaste en clase
-```
-
-[TU PARTE: qué probaste, qué resultados obtuviste y fotos o video.]
-
-<img src="../../../recursos/imgs/Sesion12_1.jpeg" alt="[Describe la imagen]" width="250">
-
-*[Pie de foto]*
-
-## Qué falló y cómo lo resolví
-
-- ***Síntoma:*** [TU PARTE]
-- ***Cómo lo encontré:*** 
-- ***Solución:*** 
 
 ## Qué aprendí
 

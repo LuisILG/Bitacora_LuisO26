@@ -16,8 +16,7 @@ estado: borrador   # borrador | completa
 
 ## Qué usé
 
-- Sin material: clase teórica
-- [TU PARTE: tus apuntes]
+- Pizarrón
 
 ## Qué hice y qué pasó (evidencia)
 
@@ -50,17 +49,7 @@ Para el proyecto se usarán dos controles PID: uno para que el carro llegue a la
 
 También se vio el eje de rotación del vehículo: el punto alrededor del cual gira el carro, que depende de dónde estén colocadas las ruedas. Es necesario para calcular cómo deben moverse las ruedas para girar hacia un punto.
 
-[TU PARTE: tus apuntes o fotos del pizarrón]
-
-<img src="../../../recursos/imgs/Sesion10_1.jpeg" alt="[Describe la imagen]" width="250">
-
-*[Pie de foto]*
-
-## Qué falló y cómo lo resolví
-
-- ***Síntoma:*** [TU PARTE, o "Sin fallas en esta sesión"]
-- ***Cómo lo encontré:*** 
-- ***Solución:*** 
+*** 
 
 ## Qué aprendí
 
