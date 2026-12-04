@@ -45,25 +45,25 @@ Donde N son los dientes, ω la velocidad angular y τ el par. Una i mayor a 1 si
 | Engrane interno helicoidal / sinfín multi-hilo con corona | Reduce velocidad, aumenta el par y cambia el eje 90° | Alta (hilos del sinfín contra dientes de la corona) | Normalmente autobloqueante si entra por el sinfín | [TU PARTE] | [TU PARTE] |
 
 
-<img src="../../recursos/imgs/Mecanismo_1.jpeg" alt="Mecanismo 1" width="250">
+<img src="../../recursos/imgs/Mecanismo_1.jfif" alt="Mecanismo 1" width="250">
 
-<img src="../../recursos/imgs/Mecanismo_2.jpeg" alt="Mecanismo 2" width="250">
+<img src="../../recursos/imgs/Mecanismo_2.jfif" alt="Mecanismo 2" width="250">
 
-<img src="../../recursos/imgs/Mecanismo_3.jpeg" alt="Mecanismo 3" width="250">
+<img src="../../recursos/imgs/Mecanismo_3.jfif" alt="Mecanismo 3" width="250">
 
-<img src="../../recursos/imgs/Mecanismo_4.jpeg" alt="Mecanismo 4" width="250">
+<img src="../../recursos/imgs/Mecanismo_4.jfif" alt="Mecanismo 4" width="250">
 
-<img src="../../recursos/imgs/Mecanismo_5.jpeg" alt="Mecanismo 5" width="250">
+<img src="../../recursos/imgs/Mecanismo_5.jfif" alt="Mecanismo 5" width="250">
 
-<img src="../../recursos/imgs/Mecanismo_6.jpeg" alt="Mecanismo 6" width="250">
+<img src="../../recursos/imgs/Mecanismo_6.jfif" alt="Mecanismo 6" width="250">
 
-<img src="../../recursos/imgs/Mecanismo_7.jpeg" alt="Mecanismo 7" width="250">
+<img src="../../recursos/imgs/Mecanismo_7.jfif" alt="Mecanismo 7" width="250">
 
-<img src="../../recursos/imgs/Mecanismo_8.jpeg" alt="Mecanismo 8" width="250">
+<img src="../../recursos/imgs/Mecanismo_8.jfif" alt="Mecanismo 8" width="250">
 
-<img src="../../recursos/imgs/Mecanismo_9.jpeg" alt="Mecanismo 9" width="250">
+<img src="../../recursos/imgs/Mecanismo_9.jfif" alt="Mecanismo 9" width="250">
 
-<img src="../../recursos/imgs/Mecanismo_10.jpeg" alt="Mecanismo 10" width="250">
+<img src="../../recursos/imgs/Mecanismo_10.jfif" alt="Mecanismo 10" width="250">
 
 
 ## Qué falló y cómo lo resolví

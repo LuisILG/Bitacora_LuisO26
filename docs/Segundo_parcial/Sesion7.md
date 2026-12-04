@@ -92,7 +92,7 @@ for c in contornos:
 ```
 
 
-<img src="../../../recursos/imgs/screamer.jpeg" alt="Probando" width="250">
+<img src="../../recursos/imgs/screamer.jfif" alt="Probando" width="250">
 
 *Yo probando la detección de color con la cámara.*
 
