@@ -16,7 +16,8 @@ estado: borrador   # borrador | completa
 
 ## Qué usé
 
-- Pizarrón 
+- Libreta para dibujar
+- Lapiz 
 
 ## Qué hice y qué pasó (evidencia)
 
@@ -26,18 +27,8 @@ Los pasos que seguimos fueron:
 
 1. Formar los equipos.
 2. Hacer una lluvia de ideas para el carro, sin descartar nada al principio, por locas que fueran.
-3. Repartir quién se encargaría de cada parte del carro. [TU PARTE: a ti qué te tocó]
-4. Filtrar las ideas: descartamos las muy difíciles de implementar o poco útiles y nos quedamos con las que sí podíamos lograr. [TU PARTE: cuáles ideas quedaron]
-
-<img src="../../../recursos/imgs/Sesion6_1.jpeg" alt="[Describe la imagen]" width="250">
-
-*[Pie de foto]*
-
-## Qué falló y cómo lo resolví
-
-- ***Síntoma:*** [TU PARTE, o escribe "Sin fallas en esta sesión"]
-- ***Cómo lo encontré:*** 
-- ***Solución:*** 
+3. Repartir quién se encargaría de cada parte del carro. En mi caso de la electrónica me encargaría yo.
+4. Filtrar las ideas: descartamos las muy difíciles de implementar o poco útiles y nos quedamos con las que sí podíamos lograr. 
 
 ## Qué aprendí
 

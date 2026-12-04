@@ -70,7 +70,7 @@ Donde N son los dientes, ω la velocidad angular y τ el par. Una i mayor a 1 si
 
 - ***Síntoma:*** No entender bien el tema
 - ***Cómo lo encontré:*** De repente a mitad de la explicación habian cosas que no relacionaba del todo bien.
-- ***Solución:*** Escuché y puse más atención, descubrí mi error y logré resolverlo
+- ***Solución:*** Escuché y puse más atención, descubrí mi error y logré resolver el problema de engranajes fácilmente.
 
 ## Qué aprendí
 

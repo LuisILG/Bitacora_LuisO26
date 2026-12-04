@@ -17,8 +17,7 @@ estado: borrador   # borrador | completa
 ## Qué usé
 
 - Laptop con cámara web
-- Python con las librerías OpenCV (`cv2`) y NumPy
-- [TU PARTE: editor que usaste]
+- Python con las librerías OpenCV y NumPy
 
 ## Qué hice y qué pasó (evidencia)
 
@@ -92,17 +91,16 @@ for c in contornos:
         cv2.circle(frame, (cx, cy), 4, (0, 0, 255), -1)
 ```
 
-[TU PARTE: qué color detectaste y con quién. Si usaste azul, un rango típico es H entre 100 y 130.]
 
-<img src="../../../recursos/imgs/Sesion7_1.jpeg" alt="[Describe la imagen]" width="250">
+<img src="../../../recursos/imgs/screamer.jpeg" alt="Probando" width="250">
 
-*[Pie de foto]*
+*Yo probando la detección de color con la cámara.*
 
 ## Qué falló y cómo lo resolví
 
-- ***Síntoma:*** [TU PARTE]
-- ***Cómo lo encontré:*** 
-- ***Solución:*** 
+- ***Síntoma:*** En ciertos momentos no detectaba bien los colores
+- ***Cómo lo encontré:*** Descubrí que la camara estaba algo sucia, y que el codigo no detectaba bien el color por ser de un tono distinto
+- ***Solución:*** jugué con los tonos que me dejaba el código hasta llegar con el correcto y limpié la camara, ahi funcionó. 
 
 ## Qué aprendí
 

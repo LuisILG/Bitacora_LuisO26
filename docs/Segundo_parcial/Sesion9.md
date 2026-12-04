@@ -1,6 +1,5 @@
 ---
 titulo: "Sesión 9 — Día de la competencia"
-fecha: AAAA-MM-DD
 autor: "Luis Ignacio Lozano González"
 equipo: "N/A"
 estado: borrador   # borrador | completa
@@ -16,30 +15,16 @@ estado: borrador   # borrador | completa
 
 - Carro RC terminado
 - Celular con la app de control por Bluetooth
-- [TU PARTE]
 
-## Qué hice y qué pasó (evidencia)
+## Qué hice y qué pasó 
 
-[TU PARTE: cómo llegaron a la competencia, qué esperaban, cómo les fue y cuál fue el resultado.]
-
-[![Ver video en YouTube](https://img.youtube.com/vi/ID_DEL_VIDEO/0.jpg)](https://www.youtube.com/watch?v=ID_DEL_VIDEO)
-
-*[Pie del video]*
-
-<img src="../../../recursos/imgs/Sesion9_1.jpeg" alt="[Describe la imagen]" width="250">
-
-*[Pie de foto]*
-
-## Qué falló y cómo lo resolví
-
-- ***Síntoma:*** [TU PARTE, o "Sin fallas"]
-- ***Cómo lo encontré:*** 
-- ***Solución:*** 
+Participamos en el torneo final de futbol con carros RC, donde los dos equipos pusieron a prueba sus coches para poder llevarse la victoria.
+Después de arduo trabajo, logramos llegar y competir, siendo un largo partido con momentos de tensión, pero que finalmente logramos ganar.
 
 ## Qué aprendí
 
-Esta sesión fue especialmente importante porque finalmente pudimos poner a prueba todo el trabajo realizado durante las clases anteriores. A pesar de que inicialmente no teníamos muchas expectativas debido al nivel de los demás equipos, conseguimos obtener el primer lugar en la competencia. Esto me permitió comprobar que una buena organización, el trabajo en equipo y la capacidad de resolver problemas pueden marcar una gran diferencia en un proyecto.
+Esta sesión fue especialmente importante porque finalmente pudimos poner a prueba todo el trabajo realizado durante prácticamente todo el semestre, conseguimos ganar el partido, esto fue increíble y me hizo entender que un buen equipo, con buen tiempo y haciendo un buen trabajo todo es posible.
 
 ## Siguiente paso
 
-Empezar el proyecto final...
+Empezar el proyecto final y automatizar el carro...

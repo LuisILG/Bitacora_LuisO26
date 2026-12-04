@@ -16,56 +16,18 @@ estado: borrador   # borrador | completa
 
 ## Qué usé
 
-- ESP32, puente H TB6612FNG y dos motores DC con caja reductora (ver `Proyecto.md` para la lista completa)
-- Base de MDF cortada con láser
-- Piezas impresas en 3D (soportes de ruedas)
-- [TU PARTE: cautín, cinta, etc.]
+- ESP32, puente H TB6612FNG y dos motores DC con caja reductora 
+- Piezas impresas en 3D (soportes de ruedas y base del auto0)
+- Power Bank
 
 ## Qué hice y qué pasó (evidencia)
 
-Esta sesión fue de trabajo libre para avanzar en el proyecto. El equipo se organizó para construir el chasis y la base.
+Esta sesión fue de trabajo libre para avanzar en el proyecto. El equipo se organizó para construir el chasis y la base y verificar el código y la electrónica del carro.
 
 ### Circuito
 
-El circuito conecta el ESP32 con el puente H TB6612FNG, y este con los dos motores. El ESP32 manda las señales de dirección (IN1, IN2) y de velocidad por PWM, y el puente H es el que entrega la potencia a los motores. Los pines que usé están en `Proyecto.md`.
+El circuito conecta el ESP32 con el puente H TB6612FNG, y este con los dos motores. El ESP32 manda las señales de dirección  y de velocidad por PWM, y el puente H es el que entrega la potencia a los motores. 
 
-[TU PARTE: cómo fue armar tu circuito y soldar el puente H.]
-
-<img src="../../../recursos/imgs/Sesion8_1.jpeg" alt="[Describe la imagen]" width="250">
-
-*[Pie de foto]*
-
-### Código
-
-El carro se controla desde el celular por Bluetooth con comandos de una letra. Tres ideas importantes del código:
-
-- **Giros y curvas:** para girar sobre su eje, un motor va hacia adelante y el otro hacia atrás. Para una curva, ambos van hacia el mismo lado pero una rueda a menor velocidad que la otra.
-- **Velocidad:** se ajusta con PWM (valores de 0 a 255).
-- **Seguridad (requisito de la rúbrica):** si se pierde la conexión Bluetooth, el carro debe detenerse solo.
-
-```c++
-// Pega aquí tu código del carro (el de tu Proyecto.md)
-```
-
-*[Pie del código]*
-
-[TU PARTE: qué fue lo más difícil del código y cómo lo resolviste. Si usaste IA como apoyo, menciónalo aquí con honestidad.]
-
-### Chasis
-
-La parte de la estructura incluyó la base de MDF, los soportes de las ruedas y una pieza al frente para empujar la pelota.
-
-[TU PARTE: qué hizo tu equipo, qué problemas hubo y cómo quedó el carro terminado.]
-
-<img src="../../../recursos/imgs/Sesion8_2.jpeg" alt="[Carro terminado]" width="250">
-
-*[Pie de foto]*
-
-## Qué falló y cómo lo resolví
-
-- ***Síntoma:*** [TU PARTE]
-- ***Cómo lo encontré:*** 
-- ***Solución:*** 
 
 ## Qué aprendí
 

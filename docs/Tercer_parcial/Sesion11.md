@@ -18,8 +18,7 @@ estado: borrador   # borrador | completa
 
 - Laptop con cámara web
 - Python con OpenCV y NumPy
-- Marcador ArUco impreso (diccionario 4x4)
-- [TU PARTE]
+- Código Aruco
 
 ## Qué hice y qué pasó (evidencia)
 
@@ -81,17 +80,7 @@ anterior = actual
 
 Lo mismo se hace para Y. En esta sesión la versión fue solo visual: en pantalla se ve el error en X y en Y y los valores de velocidad calculados en la consola.
 
-[TU PARTE: tu captura de pantalla con el error y los valores de la consola]
-
-<img src="../../../recursos/imgs/Sesion11_1.png" alt="[Describe la imagen]" width="400">
-
-*[Pie de foto]*
-
-## Qué falló y cómo lo resolví
-
-- ***Síntoma:*** [TU PARTE]
-- ***Cómo lo encontré:*** 
-- ***Solución:*** 
+ 
 
 ## Qué aprendí
 
