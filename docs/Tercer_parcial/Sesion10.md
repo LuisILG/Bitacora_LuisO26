@@ -20,7 +20,7 @@ estado: borrador   # borrador | completa
 
 ## Qué hice y qué pasó (evidencia)
 
-Fue una clase teórica. Ahora el proyecto final consiste en que el carro RC se mueva completamente solo, y para eso hay que entender el control PID.
+Esta sesión fue una clase teórica. Ahora el proyecto final consiste en que el carro RC se mueva solo de manera automatizada, y para eso hay que entender qué es el control PID.
 
 ### ¿Qué es un control PID?
 
@@ -53,8 +53,8 @@ También se vio el eje de rotación del vehículo: el punto alrededor del cual g
 
 ## Qué aprendí
 
-Durante esta sesión aprendí los fundamentos del control PID y la función de cada uno de sus componentes: proporcional, integral y derivativo. Comprendí cómo este sistema permite corregir errores y ajustar el comportamiento de un mecanismo hasta alcanzar un objetivo determinado. También conocí su importancia para lograr que nuestro carro RC pueda desplazarse de manera autónoma utilizando la información de una cámara.
+Durante esta sesión aprendí los fundamentos del control PID y la función de cada uno de sus componentes: proporcional, integral y derivativo. Comprendí cómo este sistema permite corregir errores y ajustar el comportamiento de un mecanismo hasta alcanzar un objetivo determinado. También conocí su importancia para lograr que nuestro carro pueda desplazarse de manera autónoma utilizando la información de una cámara.
 
 ## Siguiente paso
 
-Combinar la visión por computadora con el control PID.
+Combinar la visión por computadora con el control PID...

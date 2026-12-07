@@ -17,7 +17,7 @@ estado: borrador   # borrador | completa
 ## Qué usé
 
 - ESP32, puente H TB6612FNG y dos motores DC con caja reductora 
-- Piezas impresas en 3D (soportes de ruedas y base del auto0)
+- Piezas impresas en 3D (soportes de ruedas y base del auto)
 - Power Bank
 
 ## Qué hice y qué pasó (evidencia)
@@ -31,7 +31,7 @@ El circuito conecta el ESP32 con el puente H TB6612FNG, y este con los dos motor
 
 ## Qué aprendí
 
-En esta sesión avancé considerablemente en la construcción de nuestro vehículo. Me encargué principalmente del circuito electrónico, la conexión de los motores mediante un puente H y la programación del ESP32 para controlar el carro por Bluetooth. También aprendí a soldar componentes y a solucionar problemas durante el montaje. A pesar de algunas dificultades con el chasis, conseguimos terminar nuestro vehículo Atom.
+En esta sesión avanzamos considerablemente en la construcción de nuestro vehículo. Gracias a las piezas ya impresas como la base, y gracias a ya tener unas bases de electrónica y programación se logró un gran avance que nos ayudó a entender más el funcionamiento detrás del coche y de las Esp32.
 
 ## Siguiente paso
 

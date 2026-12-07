@@ -23,7 +23,7 @@ Después de arduo trabajo, logramos llegar y competir, siendo un largo partido c
 
 ## Qué aprendí
 
-Esta sesión fue especialmente importante porque finalmente pudimos poner a prueba todo el trabajo realizado durante prácticamente todo el semestre, conseguimos ganar el partido, esto fue increíble y me hizo entender que un buen equipo, con buen tiempo y haciendo un buen trabajo todo es posible.
+Esta sesión fue especialmente importante porque finalmente pudimos poner a prueba todo el trabajo realizado durante prácticamente todo el semestre, conseguimos ganar el partido. Esto fue increíble y me hizo entender que un buen equipo, con buen tiempo y haciendo un buen trabajo todo es posible.
 
 ## Siguiente paso
 
