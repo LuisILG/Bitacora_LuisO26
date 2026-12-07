@@ -55,27 +55,16 @@ capaz de:
 
 
 | Componente | Para qué se usa |
-
 |---|---|
-
 | ESP32 | Recibe las órdenes de la computadora y controla los motores |
-
 | 2 motores DC con caja reductora | Mueven las ruedas |
-
 | Puente H TB6612FNG | Da la dirección y la velocidad a cada motor |
-
 | Rueda loca | Tercer punto de apoyo |
-
 | Protoboard, cables calibre 22 e interruptor | Montaje del circuito y encendido |
-
 | Power bank tipo C, batería de 9 V y fuente reducida (50 × 30 × 12 mm) | Alimentación |
-
 | Carcasa de PLA impresa en 3D | Estructura del carrito |
-
 | Cámara web conectada a la computadora | Ve la pista desde arriba |
-
 | Marcador ArUco impreso (4x4, ID 50) | Indica la posición y el ángulo del carrito |
-
 | Pelota verde | Objeto que el carrito persigue y lleva a la portería |
 
 ![Carrito](../recursos/imgs/pib.jpg)
@@ -133,12 +122,8 @@ El ESP32 se conecta a la computadora de dos formas, cada una con un uso distinto
 
 | Conexión | Puerto (ejemplo) | Para qué sirve |
 |---|---|---|
-
-| **Bluetooth** | `COM4` | Por aquí llegan las órdenes que mueven los motores. Es la que
-usa Python. |
-
-| **USB** | `COM3` | Solo para cargar el programa al ESP32 y ver qué recibe (monitor
-serie). |
+| **Bluetooth** | `COM4` | Por aquí llegan las órdenes que mueven los motores. Es la que usa Python. |
+| **USB** | `COM3` | Solo para cargar el programa al ESP32 y ver qué recibe (monitor serie). |
 
 Pasos (solo la primera vez):
 
@@ -147,7 +132,7 @@ Pasos (solo la primera vez):
 3. En Windows: **Configuración → Bluetooth y dispositivos → Agregar dispositivo →
 Bluetooth** y elegir **`BMO`**.
 
-![Emparejamiento Bluetooth con BMO](../recursos/imgs/bluetooth.png)
+![Emparejamiento Bluetooth con BMO](../../recursos/imgs/bluetooth.jpeg)
 4. En **Más opciones de Bluetooth → Puertos COM** aparecen dos puertos de `BMO`.
 Usar el **Saliente**.
 
@@ -176,18 +161,11 @@ Con cada orden, el ESP32:
 1. **Decide el movimiento** según hacia dónde gira cada rueda:
 
 | Rueda izquierda | Rueda derecha | Estado | Movimiento |
-
 |---|---|---|---|
-
-| adelante | adelante | `RECTO` / `CORRIG` | Avanza (en curva si una rueda va más
-rápido) |
-
+| adelante | adelante | `RECTO` / `CORRIG` | Avanza (en curva si una rueda va más rápido) |
 | atrás | atrás | `REVERSO` | Avanza en reversa |
-
 | atrás | adelante | `GIR-IZQ` | Gira a la izquierda sin moverse de lugar |
-
 | adelante | atrás | `GIR-DER` | Gira a la derecha sin moverse de lugar |
-
 | casi 0 | casi 0 | `PARADO` | Se detiene |
 
 2. **Convierte la velocidad en potencia (PWM de 0 a 255):** `PWM = 40 + 215 × (velocidad /
@@ -208,11 +186,14 @@ Con el ESP32 conectado también por USB, en Arduino IDE (**Tools → Serial Moni
 - `CORRIG` → las dos ruedas van hacia adelante a distinta velocidad, así que avanza en
 curva (aquí, hacia la izquierda).
 - `PWM=100,255` → potencia aplicada a cada motor.
-![Monitor serie: órdenes recibidas por Bluetooth](../recursos/imgs/comando.png)
+
+![Monitor serie: órdenes recibidas por Bluetooth](../../recursos/imgs/comando.jpeg)
 **Resultado:** la computadora controla cada rueda por Bluetooth, y el monitor serie permite
 comprobar que las órdenes llegan.
 <details>
+
 <summary><b>Ver código del ESP32</b></summary>
+
 ```c++
 #include <BluetoothSerial.h>
 BluetoothSerial SerialBT;
@@ -363,11 +344,13 @@ Serial.print(","); Serial.println(pwm_d);
 ```
 </details>
 ---
+
 ### Etapa 2 — Ubicar el carrito y llevarlo a un punto
 **Qué se buscaba:** que el carrito llegara por sí solo a un punto fijo (el centro de la imagen).
 **Cómo se resolvió:**
 - **Saber dónde está:** la cámara detecta el **marcador ArUco**. Su centro es la posición
 del carrito, y el lado de arriba del marcador indica hacia dónde mira.
+
 - **Decidir cómo moverse:** el programa compara hacia dónde mira el carrito con hacia
 dónde está el objetivo. Con esa diferencia (el **error de ángulo**) elige entre dos modos:
 | Modo | Qué hace | Cuándo cambia |
@@ -376,6 +359,7 @@ dónde está el objetivo. Con esa diferencia (el **error de ángulo**) elige ent
 40°) pasa a AVANZAR |
 | **AVANZAR** | Avanza corrigiendo la dirección en curva | Si se desvía mucho (error
 mayor a 75°) vuelve a GIRAR |
+
 - **Convertir a ruedas:** con la velocidad de avance (V) y la de giro (ω) se calcula la
 velocidad de cada rueda: `izquierda = (V − L·ω) / R` y `derecha = (V + L·ω) / R`.
 **Problemas y cómo se corrigieron:**
@@ -420,30 +404,34 @@ llegue.
 - **Marcador más confiable:** se cambió al **ArUco ID 50** (diccionario `DICT_4X4_100`).
 Si no lo encuentra, vuelve a buscar con más contraste y alrededor de donde lo vio por
 última vez.
-![Detección del ArUco](../recursos/imgs/ArucoCODE.png)
-![Programa en ejecución](../recursos/imgs/CODECODE.png)
-![Seguimiento de la pelota](../recursos/imgs/pelotita.png)
+
+![Seguimiento de la pelota](../../recursos/imgs/pelotita.jpeg)
+
 **Resultado:** el carrito persigue la pelota verde y se detiene a su lado sin empujarla.
+
 ---
 ### Etapa 5 — Llevar la pelota a la portería
 **Qué se buscaba:** que el carrito metiera la pelota en una portería.
+
 **Cómo se resolvió:** la portería se **dibuja arrastrando el mouse** sobre la imagen. Para
 empujar la pelota hacia ella, el carrito primero tiene que ponerse **del lado contrario**, así
 que trabaja en tres fases:
+
 | Fase | Qué hace el carrito | Qué se ve en pantalla |
 |---|---|---|
-| **1. Colocarse** | Va a un punto 6 cm detrás de la pelota, en línea con la portería. Si la
-pelota le estorba, la rodea sin tocarla. | Punto naranja (y blanco al rodear) |
-| **2. Empujar** | Se alinea y empuja la pelota a 20 cm/s, corrigiendo para que no se le
-escape de lado. Si se le escapa, vuelve a colocarse. | Punto verde delante de la pelota |
-| **3. ¡Gol!** | La pelota entró en la portería: se detiene. Si se saca la pelota, empieza de
-nuevo. | Portería en verde y texto **GOL!** |
+| **1. Colocarse** | Va a un punto 6 cm detrás de la pelota, en línea con la portería. Si la pelota le estorba, la rodea sin tocarla. | Punto naranja (y blanco al rodear) |
+| **2. Empujar** | Se alinea y empuja la pelota a 20 cm/s, corrigiendo para que no se le escape de lado. Si se le escapa, vuelve a colocarse. | Punto verde delante de la pelota |
+| **3. ¡Gol!** | La pelota entró en la portería: se detiene. Si se saca la pelota, empieza de nuevo. | Portería en verde y texto **GOL!** |
+
 Sin portería dibujada, el carrito solo persigue la pelota, como en la etapa 4.
+
 **Resultado:** funcionamiento final en tiempo real:
+
 <a href="https://youtu.be/Tj6Ko-UCpFM">
 <img src="https://img.youtube.com/vi/Tj6Ko-UCpFM/hqdefault.jpg" alt="Ver video en
 YouTube">
 </a>
+
 ---
 ## 5. Programa final
 El programa reúne todas las etapas. En cada imagen de la cámara hace lo siguiente:
@@ -462,8 +450,10 @@ gol).
 | Clic izquierdo sobre la pelota | Calibra el color |
 | Clic derecho | Borra la portería |
 | Tecla `q` | Cierra el programa y detiene el carrito |
+
 <details>
 <summary><b>Ver código completo en Python</b></summary>
+
 ```python
 import json
 import math
@@ -1484,8 +1474,10 @@ cv2.destroyAllWindows()
 if __name__ == "__main__":
 principal()
 ```
+
 </details>
 ---
+
 ## 6. Parámetros que se pueden ajustar
 | Parámetro | Dónde | Valor | Cuándo cambiarlo |
 |---|---|---|---|
@@ -1493,12 +1485,9 @@ principal()
 | `CAMARA` | Python | `0` | Si se abre otra cámara, probar `1`, `2`… |
 | `PIXELES_POR_CM` | Python | medir | Medir en la pista un objeto de tamaño conocido |
 | `L` / `R` | Python | `15.0` / `5.0` | Distancia entre ruedas y radio de la rueda reales (cm) |
-| `VEL_RUEDA_MAX_RAD_S` | Python **y** ESP32 | `10.0` | Debe ser igual en los dos
-programas |
-| `INVERTIR_MOTOR_IZQUIERDO` / `DERECHO` | Python | `True` / `False` | Si un motor
-gira al revés |
-| `VERDE_BAJO` / `VERDE_ALTO` | Python | `[72,165,131]` / `[93,255,255]` | Si no detecta
-la pelota (o hacer clic sobre ella) |
+| `VEL_RUEDA_MAX_RAD_S` | Python **y** ESP32 | `10.0` | Debe ser igual en los dos programas |
+| `INVERTIR_MOTOR_IZQUIERDO` / `DERECHO` | Python | `True` / `False` | Si un motor gira al revés |
+| `VERDE_BAJO` / `VERDE_ALTO` | Python | `[72,165,131]` / `[93,255,255]` | Si no detecta la pelota (o hacer clic sobre ella) |
 | `LATENCIA_S` | Python | `0.3` | Subir si golpea la pelota; bajar si frena lejos |
 | `HOLGURA_CM` | Python | `0.8` | Espacio que deja con la pelota al llegar |
 | `VEL_EMPUJE_CM_S` | Python | `20.0` | Bajar si la pelota se escapa al empujar |
@@ -1518,36 +1507,24 @@ la pelota (o hacer clic sobre ella) |
 ## 8. Seguridad
 | Mecanismo | Qué evita |
 |---|---|
-| El ESP32 se detiene si pasan 400 ms sin órdenes | Que el carrito siga avanzando si se
-corta el Bluetooth |
-| Alto si se pierde el ArUco (más de 0.4 s) o la pelota (más de 0.3 s) | Que se mueva sin
-saber dónde está |
+| El ESP32 se detiene si pasan 400 ms sin órdenes | Que el carrito siga avanzando si se corta el Bluetooth |
+| Alto si se pierde el ArUco (más de 0.4 s) o la pelota (más de 0.3 s) | Que se mueva sin saber dónde está |
 | Rampa de aceleración y límites de velocidad | Cambios bruscos y velocidades excesivas |
 | Envío de `0,0` al cerrar el programa | Que quede en movimiento al terminar |
 ---
 ## 9. Problemas encontrados y soluciones
 | Problema | Causa | Solución |
 |---|---|---|
-| Avanzaba a tirones y se pasaba del punto | Iba a máxima velocidad hasta el final | Frenado
-según la distancia y rampa de aceleración |
-| Se quedaba girando sin alinearse | El giro estaba invertido | Detección automática del giro
-invertido |
-| Daba media vuelta con el objetivo detrás | Solo usaba la cara de adelante | Uso de las dos
-caras (reversa) |
-| Se detenía lejos de la pelota | Distancia de parada fija | Parada calculada con el tamaño
-del carrito y de la pelota |
-| Empujaba la pelota al llegar | La zona que se ignora alrededor del carrito tapaba parte de
-la pelota | Zona del tamaño del carrito y margen de 0.8 cm |
-| No detectaba el ArUco ID 50 | El diccionario `DICT_4X4_50` solo llega al ID 49 | Cambio a
-`DICT_4X4_100` |
-| Confundía el contorno del ArUco con la pelota | El contorno se dibujaba en verde antes de
-buscar la pelota | Buscar la pelota en una copia limpia de la imagen |
-| El ArUco se perdía a ratos | Reflejos, sombras y movimiento | Búsqueda con más contraste
-y en la última zona conocida; imprimir en papel mate |
-| Los motores no arrancaban a baja velocidad | La potencia no vencía la fricción | PWM
-mínimo de 100 en el ESP32 |
-| La pelota se escapaba de lado al empujar | Corrección de dirección muy suave |
-Corrección más fuerte mientras empuja |
+| Avanzaba a tirones y se pasaba del punto | Iba a máxima velocidad hasta el final | Frenado según la distancia y rampa de aceleración |
+| Se quedaba girando sin alinearse | El giro estaba invertido | Detección automática del giro invertido |
+| Daba media vuelta con el objetivo detrás | Solo usaba la cara de adelante | Uso de las dos caras (reversa) |
+| Se detenía lejos de la pelota | Distancia de parada fija | Parada calculada con el tamaño del carrito y de la pelota |
+| Empujaba la pelota al llegar | La zona que se ignora alrededor del carrito tapaba parte de la pelota | Zona del tamaño del carrito y margen de 0.8 cm |
+| No detectaba el ArUco ID 50 | El diccionario `DICT_4X4_50` solo llega al ID 49 | Cambio a `DICT_4X4_100` |
+| Confundía el contorno del ArUco con la pelota | El contorno se dibujaba en verde antes de buscar la pelota | Buscar la pelota en una copia limpia de la imagen |
+| El ArUco se perdía a ratos | Reflejos, sombras y movimiento | Búsqueda con más contraste y en la última zona conocida; imprimir en papel mate |
+| Los motores no arrancaban a baja velocidad | La potencia no vencía la fricción | PWM mínimo de 100 en el ESP32 |
+| La pelota se escapaba de lado al empujar | Corrección de dirección muy suave | Corrección más fuerte mientras empuja |
 ---
 ## 10. Conclusiones
 - Dividir el trabajo entre la **computadora** (ver y decidir) y el **ESP32** (mover los
