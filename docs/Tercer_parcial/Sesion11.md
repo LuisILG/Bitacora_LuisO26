@@ -10,7 +10,7 @@ estado: borrador   # borrador | completa
 
 ## Qué debía lograr hoy
 
-- [ ] Detectar marcadores ArUco con la cámara para ubicar al carro
+- [ ] Detectar marcadores Aruco con la cámara para ubicar al carro
 - [ ] Calcular el error entre la posición del carro y la meta
 - [ ] Aplicar la fórmula del PID sobre ese error
 
@@ -24,9 +24,9 @@ estado: borrador   # borrador | completa
 
 Esta fue la parte más importante del proyecto: pasar la información de la cámara al carro.
 
-### Marcadores ArUco
+### Marcadores Aruco
 
-Los ArUco son códigos cuadrados pequeños, parecidos a un QR pero más simples, diseñados para que la computadora los detecte rápido y con precisión. Cada uno tiene un ID. Al pegar uno sobre el carro, la cámara puede saber dónde está y hacia dónde apunta.
+Los Aruco son códigos cuadrados pequeños, parecidos a un QR pero más simples, diseñados para que la computadora los detecte rápido y con precisión. Cada uno tiene un ID. Al pegar uno sobre el carro, la cámara puede saber dónde está y hacia dónde apunta.
 
 ```python
 import cv2
@@ -84,7 +84,7 @@ Lo mismo se hace para Y. En esta sesión la versión fue solo visual: en pantall
 
 ## Qué aprendí
 
-En esta sesión comenzamos a integrar los conocimientos de visión por computadora con el control PID. Aprendí a utilizar códigos QR y marcadores ArUco para identificar la posición de nuestro vehículo mediante una cámara. También comenzamos a calcular la distancia entre el vehículo y su objetivo utilizando píxeles, permitiendo que el sistema determine qué correcciones debe realizar para acercarse a su destino.
+En esta sesión comenzamos a integrar los conocimientos de visión por computadora con el control PID. Aprendí a utilizar códigos QR y marcadores Aruco para identificar la posición de nuestro vehículo mediante una cámara. También comenzamos a calcular la distancia entre el vehículo y su objetivo utilizando píxeles, permitiendo que el sistema determine qué correcciones debe realizar para acercarse a su destino.
 
 ## Siguiente paso
 

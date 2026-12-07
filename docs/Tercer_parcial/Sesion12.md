@@ -54,7 +54,7 @@ BluetoothSerial SerialBT;
 
 void setup() {
   Serial.begin(115200);
-  SerialBT.begin("Atom");   // cambia por el nombre de tu carro
+  SerialBT.begin("BMO");   // cambia por el nombre de tu carro
 }
 
 void loop() {

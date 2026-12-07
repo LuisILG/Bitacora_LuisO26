@@ -50,38 +50,65 @@ capaz de:
     4. **Empujar la pelota hasta una portería** que el usuario dibuja con el mouse.
 
 ---
+
 ## 2. Componentes
+
+
 | Componente | Para qué se usa |
+
 |---|---|
+
 | ESP32 | Recibe las órdenes de la computadora y controla los motores |
+
 | 2 motores DC con caja reductora | Mueven las ruedas |
+
 | Puente H TB6612FNG | Da la dirección y la velocidad a cada motor |
+
 | Rueda loca | Tercer punto de apoyo |
+
 | Protoboard, cables calibre 22 e interruptor | Montaje del circuito y encendido |
+
 | Power bank tipo C, batería de 9 V y fuente reducida (50 × 30 × 12 mm) | Alimentación |
+
 | Carcasa de PLA impresa en 3D | Estructura del carrito |
+
 | Cámara web conectada a la computadora | Ve la pista desde arriba |
+
 | Marcador ArUco impreso (4x4, ID 50) | Indica la posición y el ángulo del carrito |
+
 | Pelota verde | Objeto que el carrito persigue y lleva a la portería |
+
 ![Carrito](../recursos/imgs/pib.jpg)
+
 > **Antecedentes.** Antes de este proyecto ya se habían soldado los pines del
+
 TB6612FNG, impreso la carcasa y probado el carrito a mano con la app BT Car Controller.
+
 Esa app ya no se usa: ahora el carrito recibe las órdenes de la computadora.
+
 ---
 
 ## 3. Cómo funciona el sistema
+
 ```text
+
 Cámara fija ──► Computadora (Python + OpenCV) ──Bluetooth──► ESP32 "BMO"
+
 ──► Motores
 · ve el carrito, la pelota "izq,der" · convierte las
+
 y la portería 50 veces velocidades en PWM
+
 · decide cómo moverse por segundo
 ```
 - **La cámara** está fija sobre la pista; no va en el carrito.
+
 - **La computadora** hace todo el trabajo "inteligente": analiza cada imagen, decide el
 movimiento y manda por Bluetooth la velocidad que debe tener cada rueda.
+
 - **El carrito (ESP32)** solo obedece: recibe las velocidades y mueve los motores. Si deja
 de recibir órdenes, se detiene.
+
 ---
 
 ## 4. Proceso por etapas
@@ -103,48 +130,75 @@ de recibir órdenes, se detiene.
 #### Conectar el ESP32 a la computadora por Bluetooth
 
 El ESP32 se conecta a la computadora de dos formas, cada una con un uso distinto:
+
 | Conexión | Puerto (ejemplo) | Para qué sirve |
 |---|---|---|
+
 | **Bluetooth** | `COM4` | Por aquí llegan las órdenes que mueven los motores. Es la que
 usa Python. |
+
 | **USB** | `COM3` | Solo para cargar el programa al ESP32 y ver qué recibe (monitor
 serie). |
+
 Pasos (solo la primera vez):
+
 1. Cargar el firmware al ESP32 desde Arduino IDE, por USB.
 2. Encender el carrito. El ESP32 aparece como un dispositivo Bluetooth llamado **`BMO`**.
 3. En Windows: **Configuración → Bluetooth y dispositivos → Agregar dispositivo →
 Bluetooth** y elegir **`BMO`**.
+
 ![Emparejamiento Bluetooth con BMO](../recursos/imgs/bluetooth.png)
 4. En **Más opciones de Bluetooth → Puertos COM** aparecen dos puertos de `BMO`.
 Usar el **Saliente**.
+
 5. Escribir ese puerto en Python:
+
 ```python
+
 PUERTO_COM = "COM4" # puerto SALIENTE de BMO
+
 ```
 > Si Python no puede abrir el puerto, revisa que el carrito esté encendido, que sea el puerto
+
 **saliente** y que ningún otro programa lo esté usando.
+
 #### Las órdenes que recibe el carrito
+
 La computadora envía **50 veces por segundo** una línea de texto con la velocidad de
 cada rueda en rad/s (positivo = adelante, negativo = atrás):
+
 ```text
 izquierda,derecha ejemplo: 3.25,-1.80
 ```
+
 Con cada orden, el ESP32:
+
 1. **Decide el movimiento** según hacia dónde gira cada rueda:
+
 | Rueda izquierda | Rueda derecha | Estado | Movimiento |
+
 |---|---|---|---|
+
 | adelante | adelante | `RECTO` / `CORRIG` | Avanza (en curva si una rueda va más
 rápido) |
+
 | atrás | atrás | `REVERSO` | Avanza en reversa |
+
 | atrás | adelante | `GIR-IZQ` | Gira a la izquierda sin moverse de lugar |
+
 | adelante | atrás | `GIR-DER` | Gira a la derecha sin moverse de lugar |
+
 | casi 0 | casi 0 | `PARADO` | Se detiene |
+
 2. **Convierte la velocidad en potencia (PWM de 0 a 255):** `PWM = 40 + 215 × (velocidad /
 10)`, pero **nunca menos de 100**, porque con menos potencia los motores no alcanzan a
 arrancar.
+
 3. **Se detiene solo** si pasan 400 ms sin recibir órdenes (por ejemplo, si se corta el
 Bluetooth).
+
 #### Comprobación en el monitor serie
+
 Con el ESP32 conectado también por USB, en Arduino IDE (**Tools → Serial Monitor**,
 115200 baud) se ve cada orden recibida:
 ```text

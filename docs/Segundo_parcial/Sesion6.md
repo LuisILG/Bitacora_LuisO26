@@ -32,7 +32,7 @@ Los pasos que seguimos fueron:
 
 ## Qué aprendí
 
-En esta sesión comenzamos a organizar nuestro proyecto del carro RC, cuyo objetivo era construir un vehículo controlado mediante Bluetooth. Realizamos una lluvia de ideas para definir sus características y posteriormente repartimos las responsabilidades entre los integrantes. Esto me permitió comprender la importancia de la planeación y la organización antes de comenzar a construir un proyecto.
+En esta sesión comenzamos a organizar nuestro proyecto del carro, cuyo objetivo era construir un vehículo controlado mediante Bluetooth. Realizamos una lluvia de ideas para definir sus características y posteriormente repartimos las responsabilidades entre los integrantes. Esto me permitió comprender la importancia de la planeación y la organización antes de comenzar a construir un proyecto.
 
 ## Siguiente paso
 
