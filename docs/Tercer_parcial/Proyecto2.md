@@ -1,31 +1,54 @@
 # Proyecto tercer parcial — Carrito autónomo que lleva una pelota verde a la portería
+
 **Asignatura:** Introducción a la Mecatrónica
+
 **Periodo:** Noviembre – Diciembre 2026
+
 ---
 ## Índice
 1. [Objetivo](#1-objetivo)
+
 2. [Componentes](#2-componentes)
+
 3. [Cómo funciona el sistema](#3-cómo-funciona-el-sistema)
+
 4. [Proceso por etapas](#4-proceso-por-etapas)
+
 - [Etapa 1 — Comunicar la computadora con el carrito](#etapa-1--comunicar-lacomputadora-con-el-carrito)
+
 - [Etapa 2 — Ubicar el carrito y llevarlo a un punto](#etapa-2--ubicar-el-carrito-y-llevarlo-aun-punto)
+
 - [Etapa 3 — Hacerlo más rápido](#etapa-3--hacerlo-más-rápido)
+
 - [Etapa 4 — Seguir la pelota verde](#etapa-4--seguir-la-pelota-verde)
+
 - [Etapa 5 — Llevar la pelota a la portería](#etapa-5--llevar-la-pelota-a-la-portería)
+
 5. [Programa final](#5-programa-final)
+
 6. [Parámetros que se pueden ajustar](#6-parámetros-que-se-pueden-ajustar)
+
 7. [Puesta en marcha](#7-puesta-en-marcha)
+
 8. [Seguridad](#8-seguridad)
+
 9. [Problemas encontrados y soluciones](#9-problemas-encontrados-y-soluciones)
+
 10. [Conclusiones](#10-conclusiones)
+
 ---
 ## 1. Objetivo
-Construir un carrito que, guiado por una **cámara conectada a una computadora**, sea
+- Construir un carrito que, guiado por una **cámara conectada a una computadora**, sea
 capaz de:
-1. Saber dónde está y hacia dónde mira, gracias a un **marcador ArUco** pegado encima.
-2. Encontrar una **pelota verde** por su color.
-3. Ir hacia la pelota de forma rápida y fluida.
-4. **Empujar la pelota hasta una portería** que el usuario dibuja con el mouse.
+
+    1. Saber dónde está y hacia dónde mira, gracias a un **marcador ArUco** pegado encima.
+
+    2. Encontrar una **pelota verde** por su color.
+
+    3. Ir hacia la pelota de forma rápida y fluida.
+
+    4. **Empujar la pelota hasta una portería** que el usuario dibuja con el mouse.
+
 ---
 ## 2. Componentes
 | Componente | Para qué se usa |
@@ -45,6 +68,7 @@ capaz de:
 TB6612FNG, impreso la carcasa y probado el carrito a mano con la app BT Car Controller.
 Esa app ya no se usa: ahora el carrito recibe las órdenes de la computadora.
 ---
+
 ## 3. Cómo funciona el sistema
 ```text
 Cámara fija ──► Computadora (Python + OpenCV) ──Bluetooth──► ESP32 "BMO"
@@ -59,10 +83,15 @@ movimiento y manda por Bluetooth la velocidad que debe tener cada rueda.
 - **El carrito (ESP32)** solo obedece: recibe las velocidades y mueve los motores. Si deja
 de recibir órdenes, se detiene.
 ---
+
 ## 4. Proceso por etapas
+
 ### Etapa 1 — Comunicar la computadora con el carrito
+
 **Qué se buscaba:** que la computadora pudiera mover cada rueda del carrito sin cables.
+
 #### Conexiones del driver TB6612FNG
+
 | Señal | GPIO ESP32 | Función |
 |---|---:|---|
 | AIN1 / AIN2 | 26 / 27 | Dirección del motor izquierdo |
@@ -70,7 +99,9 @@ de recibir órdenes, se detiene.
 | BIN1 / BIN2 | 14 / 4 | Dirección del motor derecho |
 | PWMB | 13 | Velocidad del motor derecho |
 | STBY | 33 | Enciende el driver (debe estar en `HIGH`) |
+
 #### Conectar el ESP32 a la computadora por Bluetooth
+
 El ESP32 se conecta a la computadora de dos formas, cada una con un uso distinto:
 | Conexión | Puerto (ejemplo) | Para qué sirve |
 |---|---|---|
