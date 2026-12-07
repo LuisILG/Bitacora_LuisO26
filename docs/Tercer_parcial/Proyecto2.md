@@ -67,7 +67,7 @@ capaz de:
 | Marcador ArUco impreso (4x4, ID 50) | Indica la posición y el ángulo del carrito |
 | Pelota verde | Objeto que el carrito persigue y lleva a la portería |
 
-![Carrito](../../recursos/imgs/pid.jpg)
+![Carrito](../../recursos/imgs/pid.jpeg)
 
 > **Antecedentes.** Antes de este proyecto ya se habían soldado los pines del
 
@@ -1476,6 +1476,7 @@ principal()
 ```
 
 </details>
+
 ---
 
 ## 6. Parámetros que se pueden ajustar
@@ -1492,6 +1493,7 @@ principal()
 | `HOLGURA_CM` | Python | `0.8` | Espacio que deja con la pelota al llegar |
 | `VEL_EMPUJE_CM_S` | Python | `20.0` | Bajar si la pelota se escapa al empujar |
 | `PWM_MIN_MOVER` | ESP32 | `100` | Potencia mínima con la que arrancan los motores |
+
 ---
 
 ## 7. Puesta en marcha
@@ -1504,7 +1506,9 @@ principal()
 %) y la pelota. Si no la detecta, hacer clic sobre ella.
 6. Dibujar la portería con el mouse.
 7. Presionar `q` para terminar.
+
 ---
+
 ## 8. Seguridad
 | Mecanismo | Qué evita |
 |---|---|
@@ -1512,7 +1516,9 @@ principal()
 | Alto si se pierde el ArUco (más de 0.4 s) o la pelota (más de 0.3 s) | Que se mueva sin saber dónde está |
 | Rampa de aceleración y límites de velocidad | Cambios bruscos y velocidades excesivas |
 | Envío de `0,0` al cerrar el programa | Que quede en movimiento al terminar |
+
 ---
+
 ## 9. Problemas encontrados y soluciones
 | Problema | Causa | Solución |
 |---|---|---|
@@ -1526,7 +1532,9 @@ principal()
 | El ArUco se perdía a ratos | Reflejos, sombras y movimiento | Búsqueda con más contraste y en la última zona conocida; imprimir en papel mate |
 | Los motores no arrancaban a baja velocidad | La potencia no vencía la fricción | PWM mínimo de 100 en el ESP32 |
 | La pelota se escapaba de lado al empujar | Corrección de dirección muy suave | Corrección más fuerte mientras empuja |
+
 ---
+
 ## 10. Conclusiones
 - Dividir el trabajo entre la **computadora** (ver y decidir) y el **ESP32** (mover los
 motores) permitió mejorar el comportamiento del carrito sin reprogramar el microcontrolador.
