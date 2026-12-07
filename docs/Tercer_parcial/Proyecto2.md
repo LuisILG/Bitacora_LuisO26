@@ -67,7 +67,7 @@ capaz de:
 | Marcador ArUco impreso (4x4, ID 50) | Indica la posición y el ángulo del carrito |
 | Pelota verde | Objeto que el carrito persigue y lleva a la portería |
 
-![Carrito](../recursos/imgs/pib.jpg)
+![Carrito](../../recursos/imgs/pid.jpg)
 
 > **Antecedentes.** Antes de este proyecto ya se habían soldado los pines del
 
