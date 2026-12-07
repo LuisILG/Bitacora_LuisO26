@@ -1493,6 +1493,7 @@ principal()
 | `VEL_EMPUJE_CM_S` | Python | `20.0` | Bajar si la pelota se escapa al empujar |
 | `PWM_MIN_MOVER` | ESP32 | `100` | Potencia mínima con la que arrancan los motores |
 ---
+
 ## 7. Puesta en marcha
 1. Cargar el firmware al ESP32 y emparejarlo con la computadora como `BMO` ([Etapa 1]
 (#etapa-1--comunicar-la-computadora-con-el-carrito)).
